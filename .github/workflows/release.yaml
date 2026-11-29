@@ -152,7 +152,7 @@ jobs:
           go run ./internal/releasecheck/cmd/releasecheck verify "$OUT" "$VERSION" --go-version "go${EXPECTED_GO_VERSION}"
       # cosign-installer publishes no floating major tag for v4, so this pins
       # the full version. Switch to "@v4" if upstream publishes one.
-      - uses: sigstore/cosign-installer@v4.1.3
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign the verified core files
         env:
           RELEASE_TAG: ${{ github.ref_name }}
@@ -228,7 +228,7 @@ jobs:
           path: ${{ runner.temp }}/release-publish-signatures
       # cosign-installer publishes no floating major tag for v4, so this pins
       # the full version. Switch to "@v4" if upstream publishes one.
-      - uses: sigstore/cosign-installer@v4.1.3
+      - uses: sigstore/cosign-installer@v4.1.4
       - name: Verify the complete publication set
         shell: bash
         env:
